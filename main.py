@@ -11,6 +11,8 @@ CONFIG_FILE = Path(__file__).parent / "config.json"
 with open(CONFIG_FILE, "r") as f:
     CONFIG = json.load(f)
 
+CLIENT = ollama.Client(host=CONFIG["ollama"]["host"])
+
 LOG_DIR = Path(__file__).parent / CONFIG["logging"]["log_dir"]
 LOG_FILE = Path(__file__).parent / CONFIG["logging"]["log_file"]
 HISTORY_FILE = Path(__file__).parent / CONFIG["session"]["history_file"]
@@ -87,7 +89,7 @@ def stream_response(
     start = time.time()
 
     try:
-        stream = ollama.chat(
+        stream = CLIENT.chat(
             model=model,
             messages=messages,
             options=options,
