@@ -1,0 +1,39 @@
+{
+  "ollama": {
+    "host": "http://localhost:11434",
+    "model": "claude-qwen",
+    "base_model": "qwen2.5:14b",
+    "stream": true,
+    "options": {
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "top_k": 40,
+      "num_predict": 2048,
+      "num_ctx": 8192,
+      "num_thread": 8,
+      "num_gpu": 0,
+      "num_batch": 512,
+      "repeat_penalty": 1.1,
+      "seed": -1
+    }
+  },
+  "logging": {
+    "enabled": true,
+    "log_dir": "logs",
+    "log_file": "logs/session_log.json",
+    "log_all_sessions": true,
+    "track_tokens": true
+  },
+  "ui": {
+    "user_prefix": "You",
+    "bot_prefix": "Claude-Qwen",
+    "show_token_count": true,
+    "show_response_time": true,
+    "clear_on_start": true
+  },
+  "session": {
+    "max_history": 50,
+    "save_history": true,
+    "history_file": "logs/history.json"
+  }
+}
